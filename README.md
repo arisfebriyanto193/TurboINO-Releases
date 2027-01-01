@@ -2,19 +2,19 @@
 
 **TurboINO** adalah IDE Arduino alternatif berbasis **native Rust** untuk **Windows x64** dan **Linux x64** (ringan, tanpa Electron/WebView) yang dirancang agar kompilasi **ESP32, ESP8266, dan Arduino AVR** berjalan jauh lebih cepat.
 
-> **[Download Versi Terbaru `v0.4.1` (Windows & Linux x64)](https://github.com/arisfebriyanto193/TurboINO-Releases/releases/latest)**
+> **[Download Versi Terbaru `v0.4.2` (Windows & Linux x64)](https://github.com/arisfebriyanto193/TurboINO-Releases/releases/latest)**
 
 ---
 
-## Paket Rilis All-in-One Offline (`v0.4.1`)
+## Paket Rilis All-in-One Offline (`v0.4.2`)
 
-Tersedia untuk **Windows 10/11 x64** dan **Linux x64** — tidak perlu install Arduino IDE, Python, atau dependensi tambahan:
+Tersedia untuk **Windows 10/11 x64** dan **Linux x64** (tidak perlu install Arduino IDE, Python, atau dependensi tambahan):
 
 | Platform | File Rilis | Keterangan |
 | :--- | :--- | :--- |
-| **Windows 10/11 x64** | `TurboINO-v0.4.1-windows-x64.zip` | Portable `.zip` berisi `TurboINO.exe` + `turboino-cli.exe` (tertanam Arduino AVR v1.8.8, 81 Built-in Examples, 4 Driver USB-Serial offline, dan 13 Board Pinout HD) |
-| **Linux x64 (Ubuntu / Debian / Mint)** | `TurboINO-v0.4.1-linux-x64.deb` | Installer `.deb` lengkap (`/usr/bin/TurboINO`, `/usr/bin/turboino-cli`, shortcut Applications Menu, ikon resmi, dan offline Arduino AVR v1.8.8 Linux x64) |
-| **Linux x64 (Portable / Distro Lain)** | `TurboINO-v0.4.1-linux-x64.tar.gz` | Arsip portable (ekstrak lalu jalankan `./TurboINO`, dilengkapi skrip `./install-desktop.sh`) |
+| **Windows 10/11 x64** | `TurboINO-v0.4.2-windows-x64.zip` | Portable `.zip` berisi `TurboINO.exe` + `turboino-cli.exe` (tertanam Arduino AVR v1.8.8, 81 Built-in Examples, 4 Driver USB-Serial offline, dan 13 Board Pinout HD) |
+| **Linux x64 (Ubuntu / Debian / Mint)** | `TurboINO-v0.4.2-linux-x64.deb` | Installer `.deb` lengkap (`/usr/bin/TurboINO`, `/usr/bin/turboino-cli`, shortcut Applications Menu, ikon resmi, dan offline Arduino AVR v1.8.8 Linux x64) |
+| **Linux x64 (Portable / Distro Lain)** | `TurboINO-v0.4.2-linux-x64.tar.gz` | Arsip portable (ekstrak lalu jalankan `./TurboINO`, dilengkapi skrip `./install-desktop.sh`) |
 
 - **Migrasi Tanpa Install Ulang dari Arduino IDE:** Jika komputer Anda sudah pernah menginstall Arduino IDE, seluruh board (`Arduino15` / `~/.arduino15`) dan library lama (`Documents\Arduino\libraries` / `~/Arduino/libraries`) langsung terdeteksi otomatis.
 - **URL ESP32 & ESP8266 Sudah Terisi Otomatis:** Untuk PC baru, tinggal 1-klik **Install** di sidebar **Boards Manager** (dilengkapi *Auto-Retry*, *HTTP Range Resume*, dan fallback native `curl`).
@@ -48,7 +48,8 @@ Tersedia untuk **Windows 10/11 x64** dan **Linux x64** — tidak perlu install A
 ### Mesin Build Native Rust Berkecepatan Tinggi
 - **Native Rust `elf2image` & Partition Generator** (ESP32, S2, S3, C2, C3, C6, H2, P4) langsung di memori tanpa spawn PyInstaller `esptool.exe`.
 - **Automatic Precompiled Header (`.gch`)**, **Global `BLAKE3` Object/Core/Bootloader Cache**, **Persistent LDF & VFS SDK Header Pruner**, **Incremental Link Short-Circuit**, **Background Warm-up**, validasi batas **Flash/RAM > 100%**, dan toggle opsional **Fast Dev Mode (`-g0`)**.
-- **LDF Anti-Bentrok Library:** Memprioritaskan header SDK platform (`lwip/`, `freertos/`, `esp_*`) serta menyaring header standar C/POSIX (`<limits.h>`, `<stdint.h>`, dll.) dan library lintas arsitektur.
+- **LDF Anti-Bentrok Library (v0.4.2):** Mendukung `#if(...)`/`#elif(...)`, `#define` lokal, dan evaluasi perbandingan (`==`, `!=`, `<`, `>`), memprioritaskan header SDK platform (`lwip/`, `freertos/`, `esp_*`), serta menyaring header standar C/POSIX dan library lintas arsitektur.
+- **Deteksi Port Serial Bersih di Linux:** Otomatis menyaring port virtual kosong kernel `serial8250` (`/dev/ttyS0`-`/dev/ttyS31` `PORT_UNKNOWN`) sehingga hanya menampilkan perangkat USB-Serial/Bluetooth/UART nyata.
 
 ### Editor Modern & Nyaman Dipakai Sehari-hari
 - **VS Code-Style Interactive Code Minimap:** Peta mini kode berwarna sesuai syntax di sisi kanan editor (klik/drag/scroll cepat, penanda hasil `Ctrl+F` dan error, aktif default dengan tombol toggle **`Minimap`**).
@@ -70,7 +71,7 @@ Tersedia untuk **Windows 10/11 x64** dan **Linux x64** — tidak perlu install A
 ## Cara Menggunakan
 
 ### Windows 10/11 x64
-1. Buka halaman **[Releases](https://github.com/arisfebriyanto193/TurboINO-Releases/releases)** dan unduh **`TurboINO-v0.4.1-windows-x64.zip`**.
+1. Buka halaman **[Releases](https://github.com/arisfebriyanto193/TurboINO-Releases/releases)** dan unduh **`TurboINO-v0.4.2-windows-x64.zip`**.
 2. Ekstrak folder ZIP ke lokasi pilihan Anda lalu jalankan **`TurboINO.exe`**.
    - *Catatan Windows SmartScreen:* Jika muncul peringatan *"Windows protected your PC"*, klik **`More info` -> `Run anyway`**.
 3. Pada pembukaan pertama (~7 detik di PC baru), Arduino AVR Boards & 81 Built-in Examples otomatis diekstrak offline.
@@ -78,14 +79,14 @@ Tersedia untuk **Windows 10/11 x64** dan **Linux x64** — tidak perlu install A
 
 ### Linux x64 (Ubuntu / Debian / Mint)
 ```bash
-sudo apt install ./TurboINO-v0.4.1-linux-x64.deb
+sudo apt install ./TurboINO-v0.4.2-linux-x64.deb
 ```
 *(Agar bisa upload ke `/dev/ttyUSB*` atau `/dev/ttyACM*`, pastikan user masuk grup `dialout`: `sudo usermod -aG dialout $USER`, lalu logout & login kembali.)*
 
 ### Linux x64 (Portable `.tar.gz`)
 ```bash
-tar -xzf TurboINO-v0.4.1-linux-x64.tar.gz
-cd TurboINO-v0.4.1-linux-x64
+tar -xzf TurboINO-v0.4.2-linux-x64.tar.gz
+cd TurboINO-v0.4.2-linux-x64
 ./install-desktop.sh   # opsional: pasang shortcut & ikon di menu aplikasi
 ./TurboINO
 ```
